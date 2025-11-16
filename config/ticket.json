@@ -1,0 +1,12 @@
+{
+    "TicketHeader": {
+        "Content": "Ticket Generation",
+        "Type": "Header",
+        "Category": "Ticket Details"
+    },
+    "CreateEmptyTicketButton": {
+        "Content": "Create Empty Ticket File",
+        "Type": "Button",
+        "Category": "Actions"
+    }
+}

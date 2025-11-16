@@ -1,0 +1,44 @@
+{
+    "WPFLipaTweaks": {
+        "Content": "Apply Lipa Tweaks",
+        "Category": "Lipa Actions",
+        "Type": "Button",
+        "Order": "1",
+        "Description": "Apply the recommended Lipa tweaks."
+    },
+    "WPFLipaSetDeviceName": {
+        "Content": "Set Device Name",
+        "Category": "Lipa Actions",
+        "Type": "Button",
+        "Order": "2",
+        "Description": "Interactively set the computer name."
+    },
+    "WPFLipaSetClientAdminPassword": {
+        "Content": "Set clientadmin Password",
+        "Category": "Lipa Actions",
+        "Type": "Button",
+        "Order": "3",
+        "Description": "Change the password for the 'clientadmin' user."
+    },
+    "WPFLipaAddLocalAdminUser": {
+        "Content": "Add Local Admin User",
+        "Category": "Lipa Actions",
+        "Type": "Button",
+        "Order": "4",
+        "Description": "Add a new local administrator user."
+    },
+    "WPFLipaMoveSplashtopFile": {
+        "Content": "Move Splashtop File",
+        "Category": "Lipa Actions",
+        "Type": "Button",
+        "Order": "5",
+        "Description": "Move the Splashtop SOS file to the public desktop."
+    },
+    "WPFLipaInvokeWindowsUpdates": {
+        "Content": "Install Windows Updates",
+        "Category": "Lipa Actions",
+        "Type": "Button",
+        "Order": "6",
+        "Description": "Scan for and install Windows Updates."
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "WPFTweaksDisableFastStartup": {
+        "Content": "Disable Fast Startup",
+        "Description": "Disables Fast Startup to prevent issues with hibernation.",
+        "category": "Lipa",
+        "panel": "1",
+        "Order": "a001_",
+        "registry": [
+            {
+                "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+                "Name": "HiberbootEnabled",
+                "Type": "DWord",
+                "Value": "0",
+                "OriginalValue": "1"
+            }
+        ]
+    },
+    "WPFTweaksSetOutlookClassic": {
+        "Content": "Set Outlook to Classic Mode",
+        "Description": "Forces Outlook to use the classic mode and hides the 'Try the new Outlook' toggle.",
+        "category": "Lipa",
+        "panel": "1",
+        "Order": "a002_",
+        "registry": [
+            {
+                "Path": "HKCU:\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+                "Name": "HideNewOutlookToggle",
+                "Type": "DWord",
+                "Value": "1",
+                "OriginalValue": "0"
+            },
+            {
+                "Path": "HKCU:\\Software\\Microsoft\\Office\\16.0\\Outlook\\Preferences",
+                "Name": "UseNewOutlook",
+                "Type": "DWord",
+                "Value": "0",
+                "OriginalValue": "1"
+            }
+        ]
+    }
+}

@@ -1,0 +1,101 @@
+{
+    "firefox": {
+        "category": "Browsers",
+        "choco": "firefox",
+        "content": "Firefox",
+        "description": "Mozilla Firefox is an open-source web browser.",
+        "winget": "Mozilla.Firefox"
+    },
+    "googlechrome": {
+        "category": "Browsers",
+        "choco": "googlechrome",
+        "content": "Google Chrome",
+        "description": "Google Chrome is a cross-platform web browser developed by Google.",
+        "winget": "Google.Chrome"
+    },
+    "rustdesk": {
+        "category": "Utilities",
+        "choco": "rustdesk",
+        "content": "Rustdesk",
+        "description": "Open source remote desktop software.",
+        "winget": "RustDesk.RustDesk"
+    },
+    "adobereader": {
+        "category": "Documents",
+        "choco": "adobereader",
+        "content": "Adobe Acrobat Reader",
+        "description": "View, print, and annotate PDFs.",
+        "winget": "Adobe.Acrobat.Reader.64-bit"
+    },
+    "foxitreader": {
+        "category": "Documents",
+        "choco": "foxitreader",
+        "content": "Foxit PDF Reader",
+        "description": "A small, fast, and feature-rich PDF viewer.",
+        "winget": "XPFCG5NRKXQPKT"
+    },
+    "belgianeid": {
+        "category": "Utilities",
+        "choco": "eid-belgium",
+        "content": "Belgian EID middleware",
+        "description": "Middleware for the Belgian electronic identity card.",
+        "winget": "BelgianGovernment.eIDmiddleware"
+    },
+    "belgianeidviewer": {
+        "category": "Utilities",
+        "choco": "eid-belgium-viewer",
+        "content": "Belgian EID viewer",
+        "description": "Viewer for the Belgian electronic identity card.",
+        "winget": "BelgianGovernment.eIDViewer"
+    },
+    "openvpnconnect": {
+        "category": "Networking",
+        "choco": "openvpn-connect",
+        "content": "OpenVPN Connect",
+        "description": "OpenVPN Connect is the official VPN client for OpenVPN Access Server.",
+        "winget": "OpenVPNTechnologies.OpenVPNConnect"
+    },
+    "vlc": {
+        "category": "Multimedia",
+        "choco": "vlc",
+        "content": "VLC Media player",
+        "description": "A free and open source cross-platform multimedia player.",
+        "winget": "VideoLAN.VLC"
+    },
+    "hpprogrammablekey": {
+        "category": "Utilities",
+        "choco": "",
+        "content": "HP programmable key",
+        "description": "Software for HP programmable keys.",
+        "winget": "9MW15F21R5G8"
+    },
+    "msoffice365": {
+        "category": "Office",
+        "choco": "office365business",
+        "content": "MS Office 365 Apps",
+        "description": "Microsoft Office 365 applications.",
+        "winget": "Microsoft.Office"
+    },
+    "hpsupportassistant": {
+        "category": "Utilities",
+        "choco": "hpsupportassistant",
+        "content": "HP Support Assistant",
+        "description": "HP Support Assistant.",
+        "winget": ""
+    },
+    "hpimageassistant": {
+        "category": "Utilities",
+        "choco": "hpimageassistant",
+        "content": "HP Image Assistant",
+        "description": "HP Image Assistant.",
+        "winget": ""
+    },
+    "splashtop": {
+        "category": "Utilities",
+        "choco": "",
+        "content": "Splashtop",
+        "description": "Splashtop remote support.",
+        "winget": "",
+        "link": "https://my.splashtop.eu/sos/packages/download/XW2PS2PZ5KSKEU"
+    }
+}

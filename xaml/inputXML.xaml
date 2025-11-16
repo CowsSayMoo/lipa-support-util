@@ -1,0 +1,42 @@
+<Window x:Class="LipaWinUtil.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Lipa WinUtil" Height="600" Width="800">
+    <Grid>
+        <TabControl Name="WPFTabNav">
+            <TabItem Header="Install">
+                <Grid>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Name="installationsPanel">
+                            <!-- Applications will be dynamically added here -->
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Lipa Config">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Name="lipaActionsPanel">
+                        <!-- Actions will be dynamically added here -->
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Name="lipaTweaksPanel">
+                        <!-- Tweaks will be dynamically added here -->
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Ticket">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Name="ticketPanel">
+                        <!-- Ticket generation UI will be dynamically added here -->
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
