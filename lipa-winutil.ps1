@@ -78,6 +78,96 @@ function Invoke-WPFCreateEmptyTicketFile {
         [System.Windows.MessageBox]::Show("Failed to create empty ticket file: $($_.Exception.Message)", "Error", "OK", "Error")
     }
 }
+function Invoke-WPFGenerateTicket {
+    $deviceName = $sync["WPF_DeviceName"].Text
+    $clientAdminPassword = $sync["WPF_ClientAdminPassword"].Text
+    $localUser = $sync["WPF_LocalUser"].Text
+    $localUserPassword = $sync["WPF_LocalUserPassword"].Text
+
+    $ms365LoggedIn = if ($sync["WPF_MS365LoggedIn"].IsChecked) { "TRUE" } else { "FALSE" }
+    $outlookLoggedIn = if ($sync["WPF_OutlookLoggedIn"].IsChecked) { "TRUE" } else { "FALSE" }
+    $oneDriveLoggedIn = if ($sync["WPF_OneDriveLoggedIn"].IsChecked) { "TRUE" } else { "FALSE" }
+    $trendMicroInstalled = if ($sync["WPF_TrendMicroInstalled"].IsChecked) { "TRUE" } else { "FALSE" }
+
+    $serialNumber = ($sync["WPF_SerialNumberDisplay"].Text -split ': ')[1]
+
+    $installedPackages = @"
+- Firefox
+- Google Chrome
+- Rustdesk
+- Adobe Acrobat Reader
+- Foxit PDF Reader
+- Belgian EID middleware
+- Belgian EID viewer
+- OpenVPN Connect
+- VLC Media player
+- HP programmable key
+- MS Office 365 Apps
+- HP Support Assistant
+- HP Image Assistant
+- Splashtop
+"@
+
+    $windowsVersion = $sync["WPF_WindowsVersion"].Text
+
+    # Dynamically build the TODO list based on checkbox states
+    $dynamicTodoList = New-Object System.Text.StringBuilder
+    $dynamicTodoList.AppendLine("TODO:")
+    foreach ($entry in $sync.configs.ticket.TodoItems.PSObject.Properties) {
+        $itemName = $entry.Name
+        $itemContent = $entry.Value.Content
+        $checkBoxName = "WPF_Todo_$itemName"
+        
+        if ($sync.ContainsKey($checkBoxName) -and $sync[$checkBoxName].IsChecked) {
+            $dynamicTodoList.AppendLine("- [x] $itemContent")
+        } else {
+            $dynamicTodoList.AppendLine("- [ ] $itemContent")
+        }
+    }
+    $todoListString = $dynamicTodoList.ToString().TrimEnd()
+
+    # Format the output
+    $output = @"
+Clean install
+
+Apparaatnaam: ${deviceName}
+Serienummer van het apparaat: ${serialNumber}
+Correcte Windows versie ge?nstalleerd: ${windowsVersion}
+Alle updates en drivers ge?nstalleerd  
+
+Hardware getest:
+ - Camera
+ - Microfoon
+ - Wifi-module
+ - Voeding (Kabel) 
+
+Lijst van ge?nstalleerde pakketten:
+${installedPackages}
+
+Lokale gebruiker clientadmin beveiligd 
+Lokale gebruiker ${localUser} met installatierechten
+Ingelogd op domein met gebruiker: DOMEINGEBRUIKER
+
+Aangemeld bij MS365: ${ms365LoggedIn}
+Aangemeld bij Outlook: ${outlookLoggedIn}
+Aangemeld bij OneDrive: ${oneDriveLoggedIn}
+Trend Micro ge?nstalleerd en geactiveerd: ${trendMicroInstalled}
+
+internal
+Lokale gebruiker clientadmin -> ${clientAdminPassword}
+Lokale gebruiker ${localUser} -> ${localUserPassword}
+${todoListString}
+"@
+
+    $filePath = "$env:USERPROFILE\Desktop\autotask-entry.txt"
+    try {
+        $output | Out-File -FilePath $filePath -Force
+        [System.Windows.MessageBox]::Show("Generated ticket saved to '$filePath'.", "Ticket Generated", "OK", "Information")
+    }
+    catch {
+        [System.Windows.MessageBox]::Show("Failed to save generated ticket: $($_.Exception.Message)", "Error", "OK", "Error")
+    }
+}
 function Invoke-WPFInvokeWindowsUpdates {
     [System.Windows.MessageBox]::Show("Starting Windows Update installation. This may take a long time.", "Windows Update", "OK", "Information")
     try {
@@ -336,6 +426,130 @@ $sync.configs.ticket = @'
         "Content": "Create Empty Ticket File",
         "Type": "Button",
         "Category": "Actions"
+    },
+    "GenerateTicketButton": {
+        "Content": "Generate Ticket",
+        "Type": "Button",
+        "Category": "Actions"
+    },
+    "DeviceNameInput": {
+        "Content": "Apparaatnaam:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "SerialNumberDisplay": {
+        "Content": "Serienummer van het apparaat:",
+        "Type": "TextBlock"
+    },
+    "ClientAdminPasswordInput": {
+        "Content": "Lokale gebruiker clientadmin wachtwoord:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "LocalUserInput": {
+        "Content": "Lokale gebruiker:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "LocalUserPasswordInput": {
+        "Content": "Lokale gebruiker wachtwoord:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "MS365LoggedIn": {
+        "Content": "Aangemeld bij MS365",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "OutlookLoggedIn": {
+        "Content": "Aangemeld bij Outlook",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "OneDriveLoggedIn": {
+        "Content": "Aangemeld bij OneDrive",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "TrendMicroInstalled": {
+        "Content": "Trend Micro ge?nstalleerd en geactiveerd",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "WindowsVersionInput": {
+        "Content": "Correcte Windows versie ge?nstalleerd:",
+        "Type": "TextBox",
+        "DefaultValue": "11"
+    },
+    "TodoItems": {
+        "LabelsOnDeviceAndBox": {
+            "Content": "Voorzie labels op het toestel en doos",
+            "Type": "CheckBox"
+        },
+        "NoteSerialNumbers": {
+            "Content": "Noteer serienummers van producten",
+            "Type": "CheckBox"
+        },
+        "TestHardwareCamera": {
+            "Content": "Test hardware -> Camera",
+            "Type": "CheckBox"
+        },
+        "TestHardwareMicrophone": {
+            "Content": "Test hardware -> Microfoon",
+            "Type": "CheckBox"
+        },
+        "TestHardwareCardReader": {
+            "Content": "Test hardware -> Card reader",
+            "Type": "CheckBox"
+        },
+        "TestHardwareWifiModule": {
+            "Content": "Test hardware -> Wifi-module",
+            "Type": "CheckBox"
+        },
+        "TestHardwarePowerSupply": {
+            "Content": "Test hardware -> Voeding (Kabel)",
+            "Type": "CheckBox"
+        },
+        "TestHardwareExtraDevices": {
+            "Content": "Test hardware -> extra hardware devices (scherm, printer, etc..)",
+            "Type": "CheckBox"
+        },
+        "UpdateCustomerFileLocalPasswords": {
+            "Content": "Update klantendossier -> Lokale gebruikerswachtwoorden",
+            "Type": "CheckBox"
+        },
+        "UpdateCustomerFileTrendmicro": {
+            "Content": "Update klantendossier -> Trendmicro (Enkel bij nieuwe Trendmicro-klant)",
+            "Type": "CheckBox"
+        },
+        "UpdateCustomerFileM365": {
+            "Content": "Update klantendossier -> M365 (Enkel bij nieuwe M365-licentie)",
+            "Type": "CheckBox"
+        },
+        "AddCredentialsToKeeper": {
+            "Content": "Voeg credentials toe aan Keeper (Avepoint, M365, Trendmicro)",
+            "Type": "CheckBox"
+        },
+        "LinkTrendmicroIDToAutotask": {
+            "Content": "Koppel Trendmicro ID bij Autotask klant (Enkel bij eerste Trendmicro)",
+            "Type": "CheckBox"
+        },
+        "AddDatto": {
+            "Content": "Voeg Datto toe (als de gebruiker een servicecontract heeft)",
+            "Type": "CheckBox"
+        },
+        "TagSalesInTicket": {
+            "Content": "Tag sales in het ticket als je klaar bent (Bieke en Leen)",
+            "Type": "CheckBox"
+        },
+        "AffixLipaSticker": {
+            "Content": "Kleef Lipa-sticker op toestel",
+            "Type": "CheckBox"
+        },
+        "ReviewTicketAndCustomerFileAndKeeper": {
+            "Content": "Ga nog eens over het ticket en klantendossier en Keeper",
+            "Type": "CheckBox"
+        }
     }
 }
 '@ | ConvertFrom-Json
@@ -419,6 +633,24 @@ $inputXML = @'
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Name="ticketPanel">
                         <!-- Ticket generation UI will be dynamically added here -->
+                        <StackPanel Name="deviceInfoPanel">
+                            <!-- Device Name input will be dynamically added here -->
+                            <StackPanel Name="serialNumberPanel">
+                                <!-- Serial Number display will be dynamically added here -->
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Name="userCredentialsPanel">
+                            <!-- Client Admin Password, Local User, Local User Password inputs will be dynamically added here -->
+                        </StackPanel>
+                        <StackPanel Name="loginStatusPanel">
+                            <!-- MS365, Outlook, OneDrive, Trend Micro checkboxes will be dynamically added here -->
+                        </StackPanel>
+                        <StackPanel Name="windowsVersionPanel">
+                            <!-- Windows Version input will be dynamically added here -->
+                        </StackPanel>
+                        <StackPanel Name="todoItemsPanel">
+                            <!-- TODO checkboxes will be dynamically added here -->
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -467,6 +699,238 @@ function Invoke-WPFUIElements {
                 $checkBox.Margin = "5"
                 $wrapPanel.Children.Add($checkBox) | Out-Null
                 $sync["WPFInstall$appName"] = $checkBox
+            }
+        }
+    } elseif ($targetPanelName -eq "ticketPanel") {
+        $todoPanel = $sync.Form.FindName("todoItemsPanel")
+        if (!$todoPanel) {
+            Write-Error "Panel 'todoItemsPanel' not found within ticketPanel."
+            return
+        }
+
+        # Add header for TODO items
+        $todoHeader = New-Object System.Windows.Controls.TextBlock
+        $todoHeader.Text = "TODO Items"
+        $todoHeader.FontWeight = "Bold"
+        $todoHeader.Margin = "5,10,5,5"
+        $todoPanel.Children.Add($todoHeader) | Out-Null
+
+        foreach ($entry in $configVariable.TodoItems.PSObject.Properties) {
+            $itemName = $entry.Name
+            $itemInfo = $entry.Value
+
+            if ($itemInfo.Type -eq "CheckBox") {
+                $checkBox = New-Object System.Windows.Controls.CheckBox
+                $checkBox.Name = "WPF_Todo_$itemName"
+                $checkBox.Content = $itemInfo.Content
+                $checkBox.Margin = "5"
+                $todoPanel.Children.Add($checkBox) | Out-Null
+                $sync["WPF_Todo_$itemName"] = $checkBox
+            }
+        }
+        
+        # Handle Device Info Inputs
+        $deviceInfoPanel = $sync.Form.FindName("deviceInfoPanel")
+        if (!$deviceInfoPanel) {
+            Write-Error "Panel 'deviceInfoPanel' not found within ticketPanel."
+            return
+        }
+        $deviceInfoPanelHeader = New-Object System.Windows.Controls.TextBlock
+        $deviceInfoPanelHeader.Text = "Device Information"
+        $deviceInfoPanelHeader.FontWeight = "Bold"
+        $deviceInfoPanelHeader.Margin = "5,10,5,5"
+        $deviceInfoPanel.Children.Add($deviceInfoPanelHeader) | Out-Null
+
+        $deviceNameConfig = $configVariable.DeviceNameInput
+        if ($deviceNameConfig -and $deviceNameConfig.Type -eq "TextBox") {
+            $textBlock = New-Object System.Windows.Controls.TextBlock
+            $textBlock.Text = $deviceNameConfig.Content
+            $textBlock.Margin = "5,5,5,0"
+            $deviceInfoPanel.Children.Add($textBlock) | Out-Null
+
+            $textBox = New-Object System.Windows.Controls.TextBox
+            $textBox.Name = "WPF_DeviceName"
+            $textBox.Text = (Get-ComputerInfo).CsName # Default to current computer name
+            $textBox.Margin = "5,0,5,5"
+            $textBox.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Stretch
+            $deviceInfoPanel.Children.Add($textBox) | Out-Null
+            $sync["WPF_DeviceName"] = $textBox
+        }
+
+        # Handle Serial Number Display
+        $serialNumberPanel = $sync.Form.FindName("serialNumberPanel")
+        if (!$serialNumberPanel) {
+            Write-Error "Panel 'serialNumberPanel' not found within deviceInfoPanel."
+            return
+        }
+        $serialNumberConfig = $configVariable.SerialNumberDisplay
+        if ($serialNumberConfig -and $serialNumberConfig.Type -eq "TextBlock") {
+            $textBlock = New-Object System.Windows.Controls.TextBlock
+            $textBlock.Name = "WPF_SerialNumberDisplay"
+            $textBlock.Text = $serialNumberConfig.Content + " " + (Get-CimInstance Win32_BIOS).SerialNumber
+            $textBlock.Margin = "5,5,5,5"
+            $serialNumberPanel.Children.Add($textBlock) | Out-Null
+            $sync["WPF_SerialNumberDisplay"] = $textBlock
+        }
+
+        # Handle User Credentials Inputs
+        $userCredentialsPanel = $sync.Form.FindName("userCredentialsPanel")
+        if (!$userCredentialsPanel) {
+            Write-Error "Panel 'userCredentialsPanel' not found within ticketPanel."
+            return
+        }
+        $userCredentialsPanelHeader = New-Object System.Windows.Controls.TextBlock
+        $userCredentialsPanelHeader.Text = "User Credentials"
+        $userCredentialsPanelHeader.FontWeight = "Bold"
+        $userCredentialsPanelHeader.Margin = "5,10,5,5"
+        $userCredentialsPanel.Children.Add($userCredentialsPanelHeader) | Out-Null
+
+        $clientAdminPasswordConfig = $configVariable.ClientAdminPasswordInput
+        if ($clientAdminPasswordConfig -and $clientAdminPasswordConfig.Type -eq "TextBox") {
+            $textBlock = New-Object System.Windows.Controls.TextBlock
+            $textBlock.Text = $clientAdminPasswordConfig.Content
+            $textBlock.Margin = "5,5,5,0"
+            $userCredentialsPanel.Children.Add($textBlock) | Out-Null
+
+            $textBox = New-Object System.Windows.Controls.TextBox
+            $textBox.Name = "WPF_ClientAdminPassword"
+            $textBox.Text = $clientAdminPasswordConfig.DefaultValue
+            $textBox.Margin = "5,0,5,5"
+            $textBox.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Stretch
+            $userCredentialsPanel.Children.Add($textBox) | Out-Null
+            $sync["WPF_ClientAdminPassword"] = $textBox
+        }
+
+        $localUserConfig = $configVariable.LocalUserInput
+        if ($localUserConfig -and $localUserConfig.Type -eq "TextBox") {
+            $textBlock = New-Object System.Windows.Controls.TextBlock
+            $textBlock.Text = $localUserConfig.Content
+            $textBlock.Margin = "5,5,5,0"
+            $userCredentialsPanel.Children.Add($textBlock) | Out-Null
+
+            $textBox = New-Object System.Windows.Controls.TextBox
+            $textBox.Name = "WPF_LocalUser"
+            $textBox.Text = $localUserConfig.DefaultValue
+            $textBox.Margin = "5,0,5,5"
+            $textBox.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Stretch
+            $userCredentialsPanel.Children.Add($textBox) | Out-Null
+            $sync["WPF_LocalUser"] = $textBox
+        }
+
+        $localUserPasswordConfig = $configVariable.LocalUserPasswordInput
+        if ($localUserPasswordConfig -and $localUserPasswordConfig.Type -eq "TextBox") {
+            $textBlock = New-Object System.Windows.Controls.TextBlock
+            $textBlock.Text = $localUserPasswordConfig.Content
+            $textBlock.Margin = "5,5,5,0"
+            $userCredentialsPanel.Children.Add($textBlock) | Out-Null
+
+            $textBox = New-Object System.Windows.Controls.TextBox
+            $textBox.Name = "WPF_LocalUserPassword"
+            $textBox.Text = $localUserPasswordConfig.DefaultValue
+            $textBox.Margin = "5,0,5,5"
+            $textBox.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Stretch
+            $userCredentialsPanel.Children.Add($textBox) | Out-Null
+            $sync["WPF_LocalUserPassword"] = $textBox
+        }
+
+        # Handle Login Status Checkboxes
+        $loginStatusPanel = $sync.Form.FindName("loginStatusPanel")
+        if (!$loginStatusPanel) {
+            Write-Error "Panel 'loginStatusPanel' not found within ticketPanel."
+            return
+        }
+        $loginStatusPanelHeader = New-Object System.Windows.Controls.TextBlock
+        $loginStatusPanelHeader.Text = "Login Status"
+        $loginStatusPanelHeader.FontWeight = "Bold"
+        $loginStatusPanelHeader.Margin = "5,10,5,5"
+        $loginStatusPanel.Children.Add($loginStatusPanelHeader) | Out-Null
+
+        $ms365LoggedInConfig = $configVariable.MS365LoggedIn
+        if ($ms365LoggedInConfig -and $ms365LoggedInConfig.Type -eq "CheckBox") {
+            $checkBox = New-Object System.Windows.Controls.CheckBox
+            $checkBox.Name = "WPF_MS365LoggedIn"
+            $checkBox.Content = $ms365LoggedInConfig.Content
+            $checkBox.IsChecked = $ms365LoggedInConfig.DefaultValue
+            $checkBox.Margin = "5"
+            $loginStatusPanel.Children.Add($checkBox) | Out-Null
+            $sync["WPF_MS365LoggedIn"] = $checkBox
+        }
+
+        $outlookLoggedInConfig = $configVariable.OutlookLoggedIn
+        if ($outlookLoggedInConfig -and $outlookLoggedInConfig.Type -eq "CheckBox") {
+            $checkBox = New-Object System.Windows.Controls.CheckBox
+            $checkBox.Name = "WPF_OutlookLoggedIn"
+            $checkBox.Content = $outlookLoggedInConfig.Content
+            $checkBox.IsChecked = $outlookLoggedInConfig.DefaultValue
+            $checkBox.Margin = "5"
+            $loginStatusPanel.Children.Add($checkBox) | Out-Null
+            $sync["WPF_OutlookLoggedIn"] = $checkBox
+        }
+
+        $oneDriveLoggedInConfig = $configVariable.OneDriveLoggedIn
+        if ($oneDriveLoggedInConfig -and $oneDriveLoggedInConfig.Type -eq "CheckBox") {
+            $checkBox = New-Object System.Windows.Controls.CheckBox
+            $checkBox.Name = "WPF_OneDriveLoggedIn"
+            $checkBox.Content = $oneDriveLoggedInConfig.Content
+            $checkBox.IsChecked = $oneDriveLoggedInConfig.DefaultValue
+            $checkBox.Margin = "5"
+            $loginStatusPanel.Children.Add($checkBox) | Out-Null
+            $sync["WPF_OneDriveLoggedIn"] = $checkBox
+        }
+
+        $trendMicroInstalledConfig = $configVariable.TrendMicroInstalled
+        if ($trendMicroInstalledConfig -and $trendMicroInstalledConfig.Type -eq "CheckBox") {
+            $checkBox = New-Object System.Windows.Controls.CheckBox
+            $checkBox.Name = "WPF_TrendMicroInstalled"
+            $checkBox.Content = $trendMicroInstalledConfig.Content
+            $checkBox.IsChecked = $trendMicroInstalledConfig.DefaultValue
+            $checkBox.Margin = "5"
+            $loginStatusPanel.Children.Add($checkBox) | Out-Null
+            $sync["WPF_TrendMicroInstalled"] = $checkBox
+        }
+
+        # Handle Windows Version Input
+        $windowsVersionPanel = $sync.Form.FindName("windowsVersionPanel")
+        if (!$windowsVersionPanel) {
+            Write-Error "Panel 'windowsVersionPanel' not found within ticketPanel."
+            return
+        }
+
+        $windowsVersionConfig = $configVariable.WindowsVersionInput
+        if ($windowsVersionConfig -and $windowsVersionConfig.Type -eq "TextBox") {
+            $textBlock = New-Object System.Windows.Controls.TextBlock
+            $textBlock.Text = $windowsVersionConfig.Content
+            $textBlock.Margin = "5,10,5,5"
+            $windowsVersionPanel.Children.Add($textBlock) | Out-Null
+
+            $textBox = New-Object System.Windows.Controls.TextBox
+            $textBox.Name = "WPF_WindowsVersion"
+            $textBox.Text = $windowsVersionConfig.DefaultValue
+            $textBox.Margin = "5"
+            $textBox.Width = 100 # Adjust width as needed
+            $textBox.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Left
+            $windowsVersionPanel.Children.Add($textBox) | Out-Null
+            $sync["WPF_WindowsVersion"] = $textBox
+        }
+
+        # Add buttons to the main ticketPanel, not todoItemsPanel, WindowsVersionInput, DeviceNameInput, ClientAdminPasswordInput, LocalUserInput, LocalUserPasswordInput, MS365LoggedIn, OutlookLoggedIn, OneDriveLoggedIn, TrendMicroInstalled
+        foreach ($entry in $configVariable.PSObject.Properties) {
+            $entryInfo = $entry.Value
+            $entryName = $entry.Name
+
+            # Only process buttons directly under the ticket config
+            if ($entryName -ne "TodoItems" -and $entryName -ne "WindowsVersionInput" -and $entryName -ne "DeviceNameInput" -and $entryName -ne "ClientAdminPasswordInput" -and $entryName -ne "LocalUserInput" -and $entryName -ne "LocalUserPasswordInput" -and $entryName -ne "MS365LoggedIn" -and $entryName -ne "OutlookLoggedIn" -and $entryName -ne "OneDriveLoggedIn" -and $entryName -ne "TrendMicroInstalled" -and $entryInfo.Type -eq "Button") {
+                $button = New-Object System.Windows.Controls.Button
+                $button.Name = $entryName
+                $button.Content = $entryInfo.Content
+                $button.ToolTip = $entryInfo.Description
+                $button.Margin = "5"
+                $button.Padding = "10,5"
+                $button.Add_Click({
+                    Invoke-WPFButton $this.Name
+                })
+                $panel.Children.Add($button) | Out-Null
+                $sync[$entryName] = $button
             }
         }
     } else {
@@ -531,6 +995,9 @@ function Invoke-WPFButton {
         "CreateEmptyTicketButton" {
             Invoke-WPFCreateEmptyTicketFile
         }
+        "GenerateTicketButton" {
+            Invoke-WPFGenerateTicket
+        }
 
     }
 }
@@ -539,9 +1006,7 @@ function Invoke-WPFInstall {
     # ... (existing function)
 }
 
-function Invoke-WPFGenerateTicket {
-    # ... (will be created in the next step)
-}
+
 
 function Invoke-WPFtweaksbutton {
     # ... (existing function)

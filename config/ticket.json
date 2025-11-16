@@ -8,5 +8,129 @@
         "Content": "Create Empty Ticket File",
         "Type": "Button",
         "Category": "Actions"
+    },
+    "GenerateTicketButton": {
+        "Content": "Generate Ticket",
+        "Type": "Button",
+        "Category": "Actions"
+    },
+    "DeviceNameInput": {
+        "Content": "Apparaatnaam:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "SerialNumberDisplay": {
+        "Content": "Serienummer van het apparaat:",
+        "Type": "TextBlock"
+    },
+    "ClientAdminPasswordInput": {
+        "Content": "Lokale gebruiker clientadmin wachtwoord:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "LocalUserInput": {
+        "Content": "Lokale gebruiker:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "LocalUserPasswordInput": {
+        "Content": "Lokale gebruiker wachtwoord:",
+        "Type": "TextBox",
+        "DefaultValue": ""
+    },
+    "MS365LoggedIn": {
+        "Content": "Aangemeld bij MS365",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "OutlookLoggedIn": {
+        "Content": "Aangemeld bij Outlook",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "OneDriveLoggedIn": {
+        "Content": "Aangemeld bij OneDrive",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "TrendMicroInstalled": {
+        "Content": "Trend Micro geïnstalleerd en geactiveerd",
+        "Type": "CheckBox",
+        "DefaultValue": false
+    },
+    "WindowsVersionInput": {
+        "Content": "Correcte Windows versie geïnstalleerd:",
+        "Type": "TextBox",
+        "DefaultValue": "11"
+    },
+    "TodoItems": {
+        "LabelsOnDeviceAndBox": {
+            "Content": "Voorzie labels op het toestel en doos",
+            "Type": "CheckBox"
+        },
+        "NoteSerialNumbers": {
+            "Content": "Noteer serienummers van producten",
+            "Type": "CheckBox"
+        },
+        "TestHardwareCamera": {
+            "Content": "Test hardware -> Camera",
+            "Type": "CheckBox"
+        },
+        "TestHardwareMicrophone": {
+            "Content": "Test hardware -> Microfoon",
+            "Type": "CheckBox"
+        },
+        "TestHardwareCardReader": {
+            "Content": "Test hardware -> Card reader",
+            "Type": "CheckBox"
+        },
+        "TestHardwareWifiModule": {
+            "Content": "Test hardware -> Wifi-module",
+            "Type": "CheckBox"
+        },
+        "TestHardwarePowerSupply": {
+            "Content": "Test hardware -> Voeding (Kabel)",
+            "Type": "CheckBox"
+        },
+        "TestHardwareExtraDevices": {
+            "Content": "Test hardware -> extra hardware devices (scherm, printer, etc..)",
+            "Type": "CheckBox"
+        },
+        "UpdateCustomerFileLocalPasswords": {
+            "Content": "Update klantendossier -> Lokale gebruikerswachtwoorden",
+            "Type": "CheckBox"
+        },
+        "UpdateCustomerFileTrendmicro": {
+            "Content": "Update klantendossier -> Trendmicro (Enkel bij nieuwe Trendmicro-klant)",
+            "Type": "CheckBox"
+        },
+        "UpdateCustomerFileM365": {
+            "Content": "Update klantendossier -> M365 (Enkel bij nieuwe M365-licentie)",
+            "Type": "CheckBox"
+        },
+        "AddCredentialsToKeeper": {
+            "Content": "Voeg credentials toe aan Keeper (Avepoint, M365, Trendmicro)",
+            "Type": "CheckBox"
+        },
+        "LinkTrendmicroIDToAutotask": {
+            "Content": "Koppel Trendmicro ID bij Autotask klant (Enkel bij eerste Trendmicro)",
+            "Type": "CheckBox"
+        },
+        "AddDatto": {
+            "Content": "Voeg Datto toe (als de gebruiker een servicecontract heeft)",
+            "Type": "CheckBox"
+        },
+        "TagSalesInTicket": {
+            "Content": "Tag sales in het ticket als je klaar bent (Bieke en Leen)",
+            "Type": "CheckBox"
+        },
+        "AffixLipaSticker": {
+            "Content": "Kleef Lipa-sticker op toestel",
+            "Type": "CheckBox"
+        },
+        "ReviewTicketAndCustomerFileAndKeeper": {
+            "Content": "Ga nog eens over het ticket en klantendossier en Keeper",
+            "Type": "CheckBox"
+        }
     }
 }

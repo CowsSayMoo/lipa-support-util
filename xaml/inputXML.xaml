@@ -34,6 +34,24 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Name="ticketPanel">
                         <!-- Ticket generation UI will be dynamically added here -->
+                        <StackPanel Name="deviceInfoPanel">
+                            <!-- Device Name input will be dynamically added here -->
+                            <StackPanel Name="serialNumberPanel">
+                                <!-- Serial Number display will be dynamically added here -->
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Name="userCredentialsPanel">
+                            <!-- Client Admin Password, Local User, Local User Password inputs will be dynamically added here -->
+                        </StackPanel>
+                        <StackPanel Name="loginStatusPanel">
+                            <!-- MS365, Outlook, OneDrive, Trend Micro checkboxes will be dynamically added here -->
+                        </StackPanel>
+                        <StackPanel Name="windowsVersionPanel">
+                            <!-- Windows Version input will be dynamically added here -->
+                        </StackPanel>
+                        <StackPanel Name="todoItemsPanel">
+                            <!-- TODO checkboxes will be dynamically added here -->
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
